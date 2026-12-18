@@ -1,4 +1,4 @@
-const CACHE='bending-tech-v1.2.1-1',ASSETS=['./','./index.html','./style.css?v=1.2.1','./catalog.js','./app.js?v=1.2.1','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
+const CACHE='bending-tech-v1.2.2-1',ASSETS=['./','./index.html','./style.css?v=1.2.2','./catalog.js','./app.js?v=1.2.2','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('bending-tech-v')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;const u=new URL(e.request.url);if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('./index.html')));return}if(ASSETS.some(p=>new URL(p,self.registration.scope).href===u.href))e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
